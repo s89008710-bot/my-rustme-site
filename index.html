@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RustMe - Магазин</title>
+    <style>
+        body {
+            background-color: #080808;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ШАПКА */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-text { font-weight: bold; font-size: 22px; letter-spacing: 2px; color: #fff; }
+        
+        nav a { color: #888; text-decoration: none; margin: 0 15px; font-size: 14px; transition: 0.3s; }
+        nav a:hover { color: #e62e2e; }
+
+        .btn-play {
+            background: #e62e2e;
+            color: white;
+            padding: 12px 35px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            /* Эффект рваного края как на фото */
+            clip-path: polygon(12% 0, 100% 0, 88% 100%, 0% 100%);
+            transition: 0.3s;
+        }
+        .btn-play:hover { transform: scale(1.05); background: #ff3333; }
+
+        /* ОСНОВНОЙ КОНТЕНТ */
+        .main-layout {
+            display: flex;
+            max-width: 1200px;
+            margin: 50px auto;
+            gap: 60px;
+            padding: 0 20px;
+        }
+
+        /* МЕНЮ СЛЕВА */
+        .sidebar { width: 280px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar li {
+            padding: 12px 0;
+            font-size: 18px;
+            color: #555;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .sidebar li.active { color: #e62e2e; font-weight: bold; }
+        .sidebar li:hover { color: #fff; }
+
+        .info-text {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* СЕТКА С МОНЕТАМИ */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            flex-grow: 1;
+        }
+
+        .card {
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid #1a1a1a;
+            padding: 25px;
+            text-align: center;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: #333; background: rgba(20, 20, 20, 0.9); }
+
+        .card h3 { margin: 0 0 20px 0; font-weight: normal; font-size: 18px; }
+
+        /* КАРТИНКИ МОНЕТ */
+        .coin-img {
+            width: 140px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+
+        .counter {
+            background: #000;
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            border: 1px solid #222;
+        }
+        .counter button { background: none; border: none; color: #666; cursor: pointer; font-size: 18px; padding: 0 10px; }
+        .counter span { margin: 0 10px; min-width: 20px; }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #1d1d1d;
+            padding-top: 20px;
+        }
+
+        .price-group { text-align: left; }
+        .old-price { font-size: 11px; color: #333; text-decoration: line-through; display: block; }
+        .new-price { font-size: 18px; color: #e62e2e; font-weight: bold; }
+
+        .buy-btn {
+            background: #000;
+            border: 1px solid #222;
+            color: #fff;
+            padding: 8px 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .buy-btn:hover { background: #fff; color: #000; }
+
+        /* УВЕДОМЛЕНИЕ COOKIE (Левый нижний угол, как на фото) */
+        #cookie-box {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #111;
+            border: 1px solid #222;
+            padding: 20px;
+            width: 320px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 9999;
+        }
+        .cookie-text { font-size: 12px; color: #bbb; line-height: 1.5; margin-bottom: 15px; }
+        .cookie-text a { color: #ff7300; text-decoration: none; }
+        .cookie-btn {
+            background: #ff7300;
+            color: #fff;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-text">RUSTME</div>
+            <nav>
+                <a href="#">Блог</a>
+                <a href="#">Донат</a>
+                <a href="#">Помощь</a>
+            </nav>
+        </div>
+        <button class="btn-play">Начать игру</button>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <ul>
+                <li class="active">Монеты</li>
+                <li>Привилегии</li>
+                <li>Разбан</li>
+            </ul>
+            <div class="info-text">
+                За монеты ты можешь: совершать покупки игровых предметов; покупать наборы чертежей.
+            </div>
+        </aside>
+
+        <section class="shop-grid">
+            <div class="card">
+                <h3>200 монет</h3>
+                <img src="https://i.imgur.com/K0Y7O8y.png" class="coin-img" alt="200 coins">
+                <div class="counter"><button>-</button><span>1</span><button>+</button></div>
+                <div class="card-footer">
+                    <div class="price-group">
+                        <span class="old-price">25 Р</span>
+                        <span class="new-price">19 Р</span>
+                    </div>
+                    <button class="buy-btn">Купить</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>600 монет</h3>
+                <img src="https://i.imgur.com/w8Nf7rM.png" class="coin-img" alt="600 coins">
+                <div class="counter"><button>-</button><span>1</span><button>+</button></div>
+                <div class="card-footer">
+                    <div class="price-group">
+                        <span class="old-price">75 Р</span>
+                        <span class="new-price">59 Р</span>
+                    </div>
+                    <button class="buy-btn">Купить</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>3000 монет</h3>
+                <img src="https://i.imgur.com/vH95F2m.png" class="coin-img" alt="3000 coins">
+                <div class="counter"><button>-</button><span>1</span><button>+</button></div>
+                <div class="card-footer">
+                    <div class="price-group">
+                        <span class="old-price">380 Р</span>
+                        <span class="new-price">299 Р</span>
+                    </div>
+                    <button class="buy-btn">Купить</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>10000 монет</h3>
+                <img src="https://i.imgur.com/w9vXG7H.png" class="coin-img" alt="10000 coins">
+                <div class="counter"><button>-</button><span>1</span><button>+</button></div>
+                <div class="card-footer">
+                    <div class="price-group">
+                        <span class="old-price">1300 Р</span>
+                        <span class="new-price">999 Р</span>
+                    </div>
+                    <button class="buy-btn">Купить</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="cookie-box">
+        <div class="cookie-text">
+            Мы используем cookie-файлы. Это нужно для лучшей работы сайта. Нажимая кнопку "Ок" вы соглашаетесь с этим. <a href="#">Подробнее</a>
+        </div>
+        <button class="cookie-btn" onclick="closeCookie()">Ок</button>
+    </div>
+
+    <script>
+        // Функция для закрытия уведомления
+        function closeCookie() {
+            document.getElementById('cookie-box').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
